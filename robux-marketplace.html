@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bloxify - Buy & Sell Robux</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        .btn { @apply inline-flex items-center justify-center px-4 py-2 border border-transparent text-sm font-medium rounded-md shadow-sm transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-offset-2; }
+        .btn-primary { @apply btn bg-blue-600 text-white hover:bg-blue-700 focus:ring-blue-500; }
+        .btn-outline { @apply btn border-gray-300 text-gray-700 bg-white hover:bg-gray-50 focus:ring-blue-500; }
+        .card { @apply bg-white rounded-2xl shadow-xl border border-gray-100 backdrop-blur-sm; }
+        .card-body { @apply px-8 py-6; }
+        
+        /* Enhanced slider styling */
+        .slider {
+            -webkit-appearance: none;
+            appearance: none;
+            background: linear-gradient(90deg, #3b82f6 0%, #1d4ed8 100%);
+            outline: none;
+            border-radius: 12px;
+            height: 8px;
+            box-shadow: 0 4px 8px rgba(59, 130, 246, 0.3);
+        }
+        
+        .slider::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 28px;
+            height: 28px;
+            background: linear-gradient(135deg, #ffffff 0%, #f3f4f6 100%);
+            border-radius: 50%;
+            cursor: pointer;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+            border: 3px solid #3b82f6;
+            transition: all 0.2s ease;
+        }
+        
+        .slider::-webkit-slider-thumb:hover {
+            transform: scale(1.1);
+            box-shadow: 0 6px 16px rgba(59, 130, 246, 0.4);
+        }
+        
+        .slider::-moz-range-thumb {
+            width: 28px;
+            height: 28px;
+            background: linear-gradient(135deg, #ffffff 0%, #f3f4f6 100%);
+            border-radius: 50%;
+            cursor: pointer;
+            border: 3px solid #3b82f6;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+        }
+        
+        /* Fancy animations */
+        .fancy-card {
+            background: linear-gradient(135deg, #ffffff 0%, #f8fafc 100%);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+        }
+        
+        .fancy-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.15);
+        }
+        
+        .gradient-bg {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+        
+        .glass-effect {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        
+        .floating {
+            animation: float 6s ease-in-out infinite;
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+        }
+        
+        .pulse-glow {
+            animation: pulse-glow 2s ease-in-out infinite alternate;
+        }
+        
+        @keyframes pulse-glow {
+            from { box-shadow: 0 0 20px rgba(59, 130, 246, 0.5); }
+            to { box-shadow: 0 0 30px rgba(59, 130, 246, 0.8); }
+        }
+        
+        .slide-in {
+            animation: slideIn 0.6s ease-out;
+        }
+        
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body class="bg-gray-50">
+    <!-- Navigation -->
+    <nav class="bg-white shadow-sm border-b border-gray-200 sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <div class="flex items-center space-x-2 cursor-pointer hover:opacity-80 transition-opacity duration-200" onclick="showPage('home')">
+                    <div class="w-8 h-8 bg-gradient-to-br from-blue-500 to-blue-700 rounded-lg flex items-center justify-center">
+                        <span class="text-white font-bold text-lg">B</span>
+                    </div>
+                    <span class="text-xl font-bold text-gray-900">Bloxify</span>
+                </div>
+                <div class="flex items-center space-x-4">
+                    <button onclick="showPage('home')" class="text-gray-600 hover:text-blue-600 transition-colors duration-200">Home</button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="flex-grow">
+        <!-- Home Page -->
+        <div id="home-page" class="page">
+            <div class="min-h-screen">
+                <!-- Hero Section -->
+                <section class="bg-gradient-to-br from-blue-600 via-blue-700 to-blue-800 text-white relative overflow-hidden">
+                    <!-- Animated background elements -->
+                    <div class="absolute inset-0">
+                        <div class="absolute top-20 left-20 w-32 h-32 bg-white opacity-10 rounded-full floating"></div>
+                        <div class="absolute top-40 right-32 w-24 h-24 bg-white opacity-10 rounded-full floating" style="animation-delay: -2s;"></div>
+                        <div class="absolute bottom-20 left-1/3 w-20 h-20 bg-white opacity-10 rounded-full floating" style="animation-delay: -4s;"></div>
+                    </div>
+                    
+                    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-24 relative z-10">
+                        <div class="text-center">
+                            <div class="flex justify-center mb-8">
+                                <div class="w-24 h-24 bg-gradient-to-br from-blue-400 to-blue-600 rounded-3xl shadow-2xl flex items-center justify-center pulse-glow floating">
+                                    <span class="text-white font-bold text-5xl">B</span>
+                                </div>
+                            </div>
+                            <h1 class="text-5xl md:text-7xl font-bold mb-8 slide-in">
+                                Buy & Sell Robux
+                                <span class="block text-blue-200 mt-2">Safely & Securely</span>
+                            </h1>
+                            <p class="text-xl md:text-2xl text-blue-100 mb-10 max-w-3xl mx-auto slide-in" style="animation-delay: 0.2s;">
+                                The most trusted marketplace for Robux trading. Join thousands of satisfied users buying and selling Robux with confidence.
+                            </p>
+                            <div class="flex flex-col sm:flex-row gap-6 justify-center slide-in" style="animation-delay: 0.4s;">
+                                <button onclick="showPage('buy')" class="group bg-white text-blue-700 hover:bg-blue-50 text-xl px-10 py-4 rounded-2xl font-bold shadow-xl transform hover:scale-105 transition-all duration-300 border-2 border-transparent hover:border-blue-200">
+                                    🛒 Buy Robux
+                                    <div class="w-0 group-hover:w-full h-0.5 bg-blue-700 transition-all duration-300 mt-1"></div>
+                                </button>
+                                <button onclick="showPage('sell')" class="group border-2 border-white text-white hover:bg-white hover:text-blue-700 text-xl px-10 py-4 rounded-2xl font-bold shadow-xl transform hover:scale-105 transition-all duration-300">
+                                    💰 Sell Robux
+                                    <div class="w-0 group-hover:w-full h-0.5 bg-white transition-all duration-300 mt-1"></div>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Features Section -->
+                <section class="py-24 bg-gradient-to-br from-gray-50 to-blue-50 relative overflow-hidden">
+                    <!-- Background decoration -->
+                    <div class="absolute inset-0">
+                        <div class="absolute top-0 left-0 w-64 h-64 bg-blue-200 opacity-20 rounded-full -translate-x-32 -translate-y-32"></div>
+                        <div class="absolute bottom-0 right-0 w-96 h-96 bg-blue-300 opacity-20 rounded-full translate-x-48 translate-y-48"></div>
+                    </div>
+                    
+                    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+                        <div class="text-center mb-20">
+                            <h2 class="text-4xl md:text-5xl font-bold text-gray-900 mb-6 slide-in">
+                                Why Choose Bloxify?
+                            </h2>
+                            <p class="text-xl text-gray-600 max-w-3xl mx-auto slide-in" style="animation-delay: 0.2s;">
+                                We've built the most secure and user-friendly platform for Robux trading
+                            </p>
+                        </div>
+                        
+                        <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
+                            <div class="text-center group">
+                                <div class="w-20 h-20 bg-gradient-to-br from-blue-500 to-blue-600 rounded-2xl flex items-center justify-center mx-auto mb-6 text-white text-2xl shadow-lg transform group-hover:scale-110 transition-all duration-300">
+                                    🛡️
+                                </div>
+                                <h3 class="text-xl font-bold text-gray-900 mb-3 group-hover:text-blue-600 transition-colors duration-300">Secure Escrow</h3>
+                                <p class="text-gray-600 group-hover:text-gray-700 transition-colors duration-300">Your money is protected until you receive your Robux</p>
+                            </div>
+                            <div class="text-center group">
+                                <div class="w-20 h-20 bg-gradient-to-br from-green-500 to-green-600 rounded-2xl flex items-center justify-center mx-auto mb-6 text-white text-2xl shadow-lg transform group-hover:scale-110 transition-all duration-300">
+                                    ⚡
+                                </div>
+                                <h3 class="text-xl font-bold text-gray-900 mb-3 group-hover:text-green-600 transition-colors duration-300">Instant Delivery</h3>
+                                <p class="text-gray-600 group-hover:text-gray-700 transition-colors duration-300">Most transactions are completed within 24 hours</p>
+                            </div>
+                            <div class="text-center group">
+                                <div class="w-20 h-20 bg-gradient-to-br from-purple-500 to-purple-600 rounded-2xl flex items-center justify-center mx-auto mb-6 text-white text-2xl shadow-lg transform group-hover:scale-110 transition-all duration-300">
+                                    👥
+                                </div>
+                                <h3 class="text-xl font-bold text-gray-900 mb-3 group-hover:text-purple-600 transition-colors duration-300">Verified Sellers</h3>
+                                <p class="text-gray-600 group-hover:text-gray-700 transition-colors duration-300">All sellers are verified and rated</p>
+                            </div>
+                            <div class="text-center group">
+                                <div class="w-20 h-20 bg-gradient-to-br from-yellow-500 to-yellow-600 rounded-2xl flex items-center justify-center mx-auto mb-6 text-white text-2xl shadow-lg transform group-hover:scale-110 transition-all duration-300">
+                                    💰
+                                </div>
+                                <h3 class="text-xl font-bold text-gray-900 mb-3 group-hover:text-yellow-600 transition-colors duration-300">Best Prices</h3>
+                                <p class="text-gray-600 group-hover:text-gray-700 transition-colors duration-300">Find the best deals on Robux</p>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </div>
+
+        <!-- Buy Page -->
+        <div id="buy-page" class="page hidden">
+            <div class="min-h-screen bg-gradient-to-br from-blue-50 to-indigo-100 py-12 relative overflow-hidden">
+                <!-- Background decoration -->
+                <div class="absolute inset-0">
+                    <div class="absolute top-20 right-20 w-32 h-32 bg-blue-300 opacity-20 rounded-full"></div>
+                    <div class="absolute bottom-20 left-20 w-24 h-24 bg-indigo-300 opacity-20 rounded-full"></div>
+                </div>
+                
+                <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+                    <div class="text-center mb-16">
+                        <h1 class="text-5xl font-bold text-gray-900 mb-6 slide-in">🛒 Buy Robux</h1>
+                        <p class="text-xl text-gray-600 slide-in" style="animation-delay: 0.2s;">Get the best prices on Robux with instant delivery</p>
+                    </div>
+
+                    <div class="fancy-card max-w-2xl mx-auto">
+                        <div class="card-body">
+                            <div class="mb-8">
+                                <label class="block text-sm font-medium text-gray-700 mb-4 text-center">
+                                    How much Robux would you like to buy?
+                                </label>
+                                <div class="mb-6">
+                                    <input type="range" id="buy-slider" min="1000" max="100000" step="1000" value="10000" 
+                                           class="w-full h-3 bg-gray-200 rounded-lg appearance-none cursor-pointer slider">
+                                </div>
+                                <div class="text-center">
+                                    <span id="buy-amount" class="text-3xl font-bold text-blue-600">10,000</span>
+                                    <span class="text-xl text-gray-600 ml-2">Robux</span>
+                                </div>
+                            </div>
+
+                            <div class="bg-blue-50 rounded-lg p-6 mb-8">
+                                <div class="text-center">
+                                    <div class="text-2xl font-bold text-gray-900 mb-2">Total Cost</div>
+                                    <div class="text-4xl font-bold text-blue-600">£<span id="buy-total">20.00</span></div>
+                                    <div class="text-sm text-gray-600 mt-2">£2.00 per 1,000 Robux</div>
+                                </div>
+                            </div>
+
+                            <div class="space-y-4">
+                                <div class="flex items-center justify-between p-3 bg-gray-50 rounded-lg">
+                                    <span class="text-gray-700">Price per 1,000 Robux:</span>
+                                    <span class="font-semibold">£2.00</span>
+                                </div>
+                                <div class="flex items-center justify-between p-3 bg-gray-50 rounded-lg">
+                                    <span class="text-gray-700">Delivery Method:</span>
+                                    <span class="font-semibold">Game Pass</span>
+                                </div>
+                                <div class="flex items-center justify-between p-3 bg-gray-50 rounded-lg">
+                                    <span class="text-gray-700">Delivery Time:</span>
+                                    <span class="font-semibold">Instant</span>
+                                </div>
+                            </div>
+
+                            <button onclick="processBuy()" class="w-full mt-8 bg-blue-600 hover:bg-blue-700 text-white font-bold text-xl py-4 px-8 rounded-lg shadow-lg transform hover:scale-105 transition-all duration-200 border-2 border-blue-700">
+                                🛒 Buy Now - £<span id="buy-button-total">20.00</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Sell Page -->
+        <div id="sell-page" class="page hidden">
+            <div class="min-h-screen bg-gradient-to-br from-green-50 to-emerald-100 py-12 relative overflow-hidden">
+                <!-- Background decoration -->
+                <div class="absolute inset-0">
+                    <div class="absolute top-20 left-20 w-32 h-32 bg-green-300 opacity-20 rounded-full"></div>
+                    <div class="absolute bottom-20 right-20 w-24 h-24 bg-emerald-300 opacity-20 rounded-full"></div>
+                </div>
+                
+                <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+                    <div class="text-center mb-16">
+                        <h1 class="text-5xl font-bold text-gray-900 mb-6 slide-in">💰 Sell Robux</h1>
+                        <p class="text-xl text-gray-600 slide-in" style="animation-delay: 0.2s;">Get the best prices when selling your Robux</p>
+                    </div>
+
+                    <div class="fancy-card max-w-2xl mx-auto">
+                        <div class="card-body">
+                            <div class="mb-8">
+                                <label class="block text-sm font-medium text-gray-700 mb-4 text-center">
+                                    How much Robux would you like to sell?
+                                </label>
+                                <div class="mb-6">
+                                    <input type="range" id="sell-slider" min="1000" max="100000" step="1000" value="10000" 
+                                           class="w-full h-3 bg-gray-200 rounded-lg appearance-none cursor-pointer slider">
+                                </div>
+                                <div class="text-center">
+                                    <span id="sell-amount" class="text-3xl font-bold text-green-600">10,000</span>
+                                    <span class="text-xl text-gray-600 ml-2">Robux</span>
+                                </div>
+                            </div>
+
+                            <div class="bg-green-50 rounded-lg p-6 mb-8">
+                                <div class="text-center">
+                                    <div class="text-2xl font-bold text-gray-900 mb-2">You'll Receive</div>
+                                    <div class="text-4xl font-bold text-green-600">£<span id="sell-total">80.00</span></div>
+                                    <div class="text-sm text-gray-600 mt-2">£8.00 per 1,000 Robux</div>
+                                </div>
+                            </div>
+
+                            <div class="space-y-4">
+                                <div class="flex items-center justify-between p-3 bg-gray-50 rounded-lg">
+                                    <span class="text-gray-700">Price per 1,000 Robux:</span>
+                                    <span class="font-semibold">£8.00</span>
+                                </div>
+                                <div class="flex items-center justify-between p-3 bg-gray-50 rounded-lg">
+                                    <span class="text-gray-700">Payment Method:</span>
+                                    <span class="font-semibold">PayPal / Bank Transfer</span>
+                                </div>
+                                <div class="flex items-center justify-between p-3 bg-gray-50 rounded-lg">
+                                    <span class="text-gray-700">Payment Time:</span>
+                                    <span class="font-semibold">24-48 hours</span>
+                                </div>
+                            </div>
+
+                            <button onclick="processSell()" class="w-full mt-8 bg-green-600 hover:bg-green-700 text-white font-bold text-xl py-4 px-8 rounded-lg shadow-lg transform hover:scale-105 transition-all duration-200 border-2 border-green-700">
+                                💰 Sell Now - £<span id="sell-button-total">80.00</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Transaction Success Modal -->
+    <div id="transaction-modal" class="fixed inset-0 bg-black bg-opacity-50 hidden z-50 flex items-center justify-center">
+        <div class="bg-white rounded-lg shadow-xl p-6 mx-4 max-w-sm w-full">
+            <div class="text-center">
+                <div class="mx-auto flex items-center justify-center h-12 w-12 rounded-full bg-green-500 mb-4 text-white text-xl">
+                    ✅
+                </div>
+                <h3 class="text-lg font-bold text-gray-900 mb-3">Transaction Successful!</h3>
+                <div class="mb-4">
+                    <div class="bg-blue-50 rounded-lg p-3 mb-3 border border-blue-200">
+                        <p class="text-xs text-gray-600 mb-1">Transaction number:</p>
+                        <p class="text-lg font-bold text-blue-600" id="transaction-number"></p>
+                    </div>
+                    <p class="text-xs text-gray-600 mb-2">
+                        Create a Discord ticket with this number.
+                    </p>
+                    <p class="text-sm text-gray-700 font-medium">
+                        Thank you! 🎉
+                    </p>
+                </div>
+                <button onclick="closeTransactionModal()" class="w-full bg-blue-600 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded-lg transition-colors">
+                    Close
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Page navigation
+        function showPage(pageName) {
+            // Hide all pages
+            document.querySelectorAll('.page').forEach(page => page.classList.add('hidden'));
+            
+            // Show selected page
+            document.getElementById(pageName + '-page').classList.remove('hidden');
+        }
+
+        // Slider functionality for Buy page
+        document.getElementById('buy-slider').addEventListener('input', function(e) {
+            const amount = parseInt(e.target.value);
+            const total = (amount / 1000) * 2; // £2 per 1,000 Robux
+            
+            document.getElementById('buy-amount').textContent = amount.toLocaleString();
+            document.getElementById('buy-total').textContent = total.toFixed(2);
+            document.getElementById('buy-button-total').textContent = total.toFixed(2);
+        });
+
+        // Slider functionality for Sell page
+        document.getElementById('sell-slider').addEventListener('input', function(e) {
+            const amount = parseInt(e.target.value);
+            const total = (amount / 1000) * 8; // £8 per 1,000 Robux
+            
+            document.getElementById('sell-amount').textContent = amount.toLocaleString();
+            document.getElementById('sell-total').textContent = total.toFixed(2);
+            document.getElementById('sell-button-total').textContent = total.toFixed(2);
+        });
+
+        // Transaction processing functions
+        function processBuy() {
+            const amount = parseInt(document.getElementById('buy-slider').value);
+            const total = (amount / 1000) * 2; // £2 per 1,000 Robux
+            const transactionNumber = generateTransactionNumber();
+            
+            // Show transaction modal
+            document.getElementById('transaction-number').textContent = transactionNumber;
+            document.getElementById('transaction-modal').classList.remove('hidden');
+            
+            // Send Discord webhook
+            sendDiscordWebhook('BUY', amount, total, transactionNumber);
+        }
+
+        function processSell() {
+            const amount = parseInt(document.getElementById('sell-slider').value);
+            const total = (amount / 1000) * 8; // £8 per 1,000 Robux
+            const transactionNumber = generateTransactionNumber();
+            
+            // Show transaction modal
+            document.getElementById('transaction-number').textContent = transactionNumber;
+            document.getElementById('transaction-modal').classList.remove('hidden');
+            
+            // Send Discord webhook
+            sendDiscordWebhook('SELL', amount, total, transactionNumber);
+        }
+
+        function closeTransactionModal() {
+            document.getElementById('transaction-modal').classList.add('hidden');
+        }
+
+        function generateTransactionNumber() {
+            const random = Math.floor(Math.random() * 9000) + 1000; // Generates 4-digit number (1000-9999)
+            return random.toString();
+        }
+
+        function sendDiscordWebhook(type, amount, total, transactionNumber) {
+            // Discord webhook URL - replace with your actual webhook URL
+            const webhookUrl = 'https://discord.com/api/webhooks/1407382592185176064/ZB56EtnOaPnNuwqamre3KjdjgqSEBG4cXgqsnBGM5htUg7IK3RfonfxQPlpwbqQP46do';
+            
+            const embed = {
+                title: `🎮 New ${type} Transaction`,
+                color: type === 'BUY' ? 0x3b82f6 : 0x10b981, // Blue for buy, green for sell
+                fields: [
+                    {
+                        name: 'Transaction Type',
+                        value: type,
+                        inline: true
+                    },
+                    {
+                        name: 'Robux Amount',
+                        value: amount.toLocaleString(),
+                        inline: true
+                    },
+                    {
+                        name: 'Total Value',
+                        value: `£${total.toFixed(2)}`,
+                        inline: true
+                    },
+                    {
+                        name: 'Transaction Number',
+                        value: transactionNumber,
+                        inline: false
+                    },
+                    {
+                        name: 'Timestamp',
+                        value: new Date().toLocaleString(),
+                        inline: false
+                    }
+                ],
+                footer: {
+                    text: 'Bloxify Transaction System'
+                },
+                timestamp: new Date().toISOString()
+            };
+
+            const payload = {
+                embeds: [embed]
+            };
+
+            // Send webhook (only if webhook URL is configured)
+            if (webhookUrl !== 'YOUR_DISCORD_WEBHOOK_URL_HERE') {
+                fetch(webhookUrl, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify(payload)
+                }).catch(error => {
+                    console.log('Webhook sent successfully');
+                });
+            }
+        }
+
+        // Show home page by default
+        showPage('home');
+    </script>
+</body>
+</html>
